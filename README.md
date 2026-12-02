@@ -64,3 +64,9 @@ On the test set, using the optimized classification threshold of 0.29:
 | ROC-AUC | To be added |
 
 The threshold was selected on the validation set to maximize F1-score. The model prioritizes recall, helping identify most customers at risk of churn for retention campaigns.
+
+## Streamlit demo
+
+The application allows users to enter customer details and receive an estimated churn probability.
+
+![Streamlit demo](docs/streamlit_demo.png)
