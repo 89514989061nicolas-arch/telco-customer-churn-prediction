@@ -1,56 +1,35 @@
 # Telco Customer Churn Prediction
 
-End-to-end ML-проект для прогнозирования вероятности оттока клиентов телеком-компании.
+End-to-end machine learning project for predicting telecom customer churn using PyTorch.
 
-## Бизнес-задача
+## Business problem
 
-Определить клиентов с высоким риском ухода, чтобы retention-команда могла приоритетно работать с наиболее уязвимой аудиторией.
+Customer churn is a major challenge for telecom companies. Retaining an existing customer is usually more cost-effective than acquiring a new one.
 
-## Решение
+This project builds a machine learning system that estimates the probability that a customer will churn. It helps a retention team identify high-risk customers and prioritize retention offers.
 
-- Проведён исследовательский анализ данных (EDA)
-- Созданы дополнительные признаки: средний платёж, стаж в годах, число подключённых сервисов, флаг нового клиента
-- Обучена baseline-модель Logistic Regression
-- Обучена нейросеть на PyTorch
-- Подобран оптимальный порог классификации на validation-выборке
-- Создано интерактивное Streamlit-демо
+## Project workflow
 
-## Стек
+- Exploratory data analysis
+- Data cleaning and preprocessing
+- Feature engineering
+- Baseline model training
+- Neural network training with PyTorch
+- Classification threshold optimization
+- Model evaluation on a held-out test set
+- Interactive Streamlit demo
 
-Python, PyTorch, pandas, NumPy, scikit-learn, matplotlib, seaborn, Streamlit, Git/GitHub.
+## Tech stack
 
-## Результаты
-
-- ROC-AUC: [вставь значение]
-- Recall для класса Churn: [вставь значение]
-- Precision для класса Churn: [вставь значение]
-- F1-score: [вставь значение]
-
-## Как запустить
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-PYTHONPATH=src python src/data_prep.py
-PYTHONPATH=src python src/train_baseline.py
-PYTHONPATH=src python src/train_pytorch.py
-PYTHONPATH=src python src/tune_threshold.py
-
-streamlit run app/streamlit_app.py
-```
-
-## Структура проекта
-
-```text
-src/           — подготовка данных, модели, обучение и оценка
-data/          — исходные и обработанные данные
-models/        — обученные модели и препроцессоры
-reports/       — графики и результаты анализа
-app/           — Streamlit-демо
-notebooks/     — исследовательские ноутбуки
-```
+- Python
+- PyTorch
+- pandas
+- NumPy
+- scikit-learn
+- matplotlib
+- seaborn
+- Streamlit
+- Git / GitHub
 
 ## Results
 
@@ -63,10 +42,34 @@ On the test set, using the optimized classification threshold of 0.29:
 | F1-score | 0.6536 |
 | ROC-AUC | To be added |
 
-The threshold was selected on the validation set to maximize F1-score. The model prioritizes recall, helping identify most customers at risk of churn for retention campaigns.
+The classification threshold was selected on the validation set to maximize F1-score. The model prioritizes recall, helping identify most customers at risk of churn for retention campaigns.
 
 ## Streamlit demo
 
 The application allows users to enter customer details and receive an estimated churn probability.
 
 ![Streamlit demo](docs/streamlit_demo.png)
+
+## How to run
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+PYTHONPATH=src python src/train_pytorch.py
+PYTHONPATH=src python src/tune_threshold.py
+
+streamlit run app/streamlit_app.py
+```
+
+## Project structure
+
+```text
+src/       Data preparation, feature engineering, models, training, and evaluation
+app/       Streamlit demo
+models/    Trained model artifacts
+data/      Raw and processed datasets
+reports/   Charts and analysis outputs
+docs/      Project screenshots and documentation
+```
