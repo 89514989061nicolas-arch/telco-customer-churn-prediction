@@ -37,10 +37,10 @@ On the test set, using the optimized classification threshold of 0.29:
 
 | Metric | Value |
 |---|---:|
+| ROC-AUC | 0.6646 |
 | Precision | 0.5180 |
 | Recall | 0.8852 |
 | F1-score | 0.6536 |
-| ROC-AUC | To be added |
 
 The classification threshold was selected on the validation set to maximize F1-score. The model prioritizes recall, helping identify most customers at risk of churn for retention campaigns.
 
