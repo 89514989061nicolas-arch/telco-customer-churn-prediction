@@ -29,6 +29,11 @@ figures/
 *.jpg
 *.jpeg
 
+# Keep documentation screenshots
+!docs/*.png
+!docs/*.jpg
+!docs/*.jpeg
+
 # IDE
 .vscode/
 .idea/
